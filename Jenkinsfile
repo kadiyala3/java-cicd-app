@@ -4,7 +4,7 @@ pipeline {
     environment {
         DOCKER_IMAGE = 'rajesh3399/java-cicd-app'
         DOCKER_TAG = 'latest'
-        DOCKER_CREDENTIALS = credentials('dockerhub-credentials')
+        DOCKER_CREDENTIALS = credentials('dockerhub')
         KUBECONFIG = ''
     }
 
@@ -14,8 +14,7 @@ pipeline {
             steps {
                 echo 'Cloning the repository...'
                 git branch: 'main',
-                    url: 'https://github.com/kadiyala3/java-cicd-app.git',
-                    credentialsId: 'github-credentials'
+                    url: 'https://github.com/kadiyala3/java-cicd-app.git'
             }
         }
 
