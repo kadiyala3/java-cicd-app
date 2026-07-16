@@ -61,13 +61,13 @@ pipeline {
             steps {
                 echo 'Deploying to Minikube Kubernetes cluster...'
                 sh '''
-                    export HOME=/var/lib/jenkins
-                    export MINIKUBE_HOME=/var/lib/jenkins
-                    export KUBECONFIG=/var/lib/jenkins/.kube/config
+                    export HOME=/home/rajesh
+                    export MINIKUBE_HOME=/home/rajesh
+                    export KUBECONFIG=/home/rajesh/.kube/config
 
                     # Start minikube if not running
                     if ! minikube status 2>/dev/null | grep -q "Running"; then
-                        minikube start --driver=docker --force
+                        minikube start --driver=docker
                     fi
 
                     # Configure docker to use minikube's docker daemon
@@ -93,9 +93,9 @@ pipeline {
             steps {
                 echo 'Verifying deployment...'
                 sh '''
-                    export HOME=/var/lib/jenkins
-                    export MINIKUBE_HOME=/var/lib/jenkins
-                    export KUBECONFIG=/var/lib/jenkins/.kube/config
+                    export HOME=/home/rajesh
+                    export MINIKUBE_HOME=/home/rajesh
+                    export KUBECONFIG=/home/rajesh/.kube/config
                     kubectl get pods -l app=java-cicd-app
                     kubectl get svc java-cicd-app-service
                     echo "Application accessible at: $(minikube service java-cicd-app-service --url 2>/dev/null || echo 'http://localhost:30080')"
